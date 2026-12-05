@@ -7,10 +7,21 @@ MENU = [
     ("/rehber/", "Rehberler"),
     ("/ekonomi-takvimi.html", "Ekonomi takvimi"),
     ("/kuyumcu-fiyat-hesaplama.html", "Kuyumcu hesabı"),
-    ("/kuyumcu-pazari/", "Kuyumcu Pazarı"),
     ("/gecmis-yatirim.html", "Geçmiş yatırım"),
     ("/hakkimizda.html", "Hakkımızda"),
 ]
+# Kuyumcu Pazarı yalnızca yayında en az bir doğrulanmış işletme varken menüde görünür
+# (boş bölüm AdSense ve arama motorlarınca "ince içerik" sayılmasın).
+def _kp_yayinda():
+    import json
+    try:
+        d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kuyumcu", "isletmeler.json"), encoding="utf-8"))
+        return any(b.get("yayinda") for b in d.get("isletmeler", []))
+    except Exception:
+        return False
+if _kp_yayinda():
+    MENU.insert(4, ("/kuyumcu-pazari/", "Kuyumcu Pazarı"))
+
 CSS = ("<style>.pn-nav{border-bottom:1px solid var(--line,#1f2b40);background:var(--bg,#0b111c)}"
        ".pn-nav .in{padding-top:8px;padding-bottom:8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}"
        ".pn-nav .in::-webkit-scrollbar{display:none}"

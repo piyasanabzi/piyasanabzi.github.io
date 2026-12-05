@@ -376,20 +376,22 @@ _YAY = _yukle()
 _NOINDEX = '<meta name="robots" content="noindex,follow">'
 _KPT = "2026-11-27"  # Kuyumcu Pazarı sayfalarının son değişiklik tarihi (sitemap)
 _crumb = '<a href="/kuyumcu-pazari/">Kuyumcu Pazarı</a>'
-# Pazar ana sayfası: işletme yokken arama motorlarında dizine alınmaz (boş sayfa "ince içerik" sayılmasın)
+# Pazar sayfaları: işletme yokken arama motorlarında dizine alınmaz (boş sayfa "ince içerik" sayılmasın)
 _u = page("kuyumcu-pazari/index.html", "Kuyumcu Pazarı: il ve ilçeye göre doğrulanmış kuyumcular",
           "Türkiye'nin 81 il ve 973 ilçesinde doğrulanmış kuyumcuları bul: adres, telefon, WhatsApp, çalışma saatleri ve işletmenin paylaştığı altın fiyatları.",
           _pazar(_YAY), article=False, head=KP_CSS + ("" if _YAY else _NOINDEX), h1="Kuyumcu Pazarı")
 if _YAY: urls.append(_u); LM[_u] = _KPT
 _u = (page("kuyumcu-pazari/basvuru.html", "Kuyumcu Pazarı işletme başvurusu",
                  "Kuyumcunuzu Kuyumcu Pazarı'na ücretsiz ekleyin: başvuru, doğrulama ve yayınlama adımları.",
-                 _basvuru(), crumb=_crumb, article=False, head=KP_CSS, h1="İşletme başvurusu")); urls.append(_u); LM[_u] = _KPT
+                 _basvuru(), crumb=_crumb, article=False, head=KP_CSS + ("" if _YAY else _NOINDEX), h1="İşletme başvurusu"))
+if _YAY: urls.append(_u); LM[_u] = _KPT
 _u = (page("kuyumcu-pazari/kurallar.html", "Kuyumcu Pazarı doğrulama ve yayın kuralları",
                  "Kuyumcu Pazarı'nda işletmeler nasıl doğrulanır, fiyatlar hangi izinle yayınlanır, yorum ve kaldırma kuralları nelerdir?",
-                 _kurallar(), crumb=_crumb, article=False, head=KP_CSS, h1="Doğrulama ve yayın kuralları")); urls.append(_u); LM[_u] = _KPT
+                 _kurallar(), crumb=_crumb, article=False, head=KP_CSS + ("" if _YAY else _NOINDEX), h1="Doğrulama ve yayın kuralları"))
+if _YAY: urls.append(_u); LM[_u] = _KPT
 page("kuyumcu-pazari/kvkk.html", "Kuyumcu Pazarı başvuru aydınlatma metni",
      "Kuyumcu Pazarı işletme başvurusunda işlenen kişisel veriler hakkında KVKK aydınlatma metni.",
-     _kvkk(), crumb=_crumb, article=False, head=KP_CSS, h1="Başvuru aydınlatma metni (KVKK)")
+     _kvkk(), crumb=_crumb, article=False, head=KP_CSS + ("" if _YAY else _NOINDEX), h1="Başvuru aydınlatma metni (KVKK)")
 # İşletme profilleri; artık yayında olmayanların eski sayfaları silinir
 _var = set()
 for _b in _YAY:
